@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohaideen Althaf S | Founder & AI Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #07090e;
+            --bg-secondary: #0d111a;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-cyan: #00f0ff;
+            --accent-purple: #7000ff;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Background Glow */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .glow-1 { top: -150px; left: -150px; background: var(--accent-purple); }
+        .glow-2 { bottom: -150px; right: -150px; background: var(--accent-cyan); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 9, 14, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 8rem 8% 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan), #3b82f6, var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-wrapper {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            min-height: 2.2rem;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), #0099ff);
+            color: #05070a;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-outline {
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 8%;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-top: 0.4rem;
+        }
+
+        /* Grid Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 240, 255, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tags */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.2rem;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+        }
+
+        /* Timeline / Education */
+        .timeline {
+            border-left: 2px solid rgba(0, 240, 255, 0.3);
+            padding-left: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem;
+            top: 0.35rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 12px var(--accent-cyan);
+        }
+
+        .timeline-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: linear-gradient(145deg, rgba(13, 17, 26, 0.9), rgba(0, 240, 255, 0.05));
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3.5rem;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .email-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 1.8rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .email-pill:hover {
+            background: rgba(0, 240, 255, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .contact-box { padding: 2rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">MOHAIDEEN.DEV</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="about">
+        <div class="badge">
+            <i class="fas fa-circle" style="font-size: 8px;"></i>
+            <span>Founder @ M.A Infotech Core</span>
+        </div>
+        <h1>Hi, I'm <span>Mohaideen Althaf S</span></h1>
+        <div class="typing-wrapper">
+            <span id="typed-text"></span><span style="color: var(--accent-cyan);">|</span>
+        </div>
+        <p>
+            BCA Undergraduate at Sri Paramakalyani College (MSU) and tech innovator from Alwarkurichi, Tamil Nadu. Building intelligent AI solutions, modern web applications, and laying the foundation for <strong>M.A Infotech Core</strong>.
+        </p>
+        <div class="cta-group">
+            <a href="#projects" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Explore My Work
+            </a>
+            <a href="#contact" class="btn btn-outline">
+                <i class="fas fa-paper-plane"></i> Get In Touch
+            </a>
+        </div>
+    </header>
+
+    <!-- Projects & Vision Section -->
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-tag">// Innovation & Builds</div>
+            <h2 class="section-title">Featured Projects & Ventures</h2>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                <h3>M.A Infotech Core</h3>
+                <p>Flagship technology initiative and upcoming IT enterprise focused on AI automation, software development, and next-gen digital infrastructure.</p>
+                <div class="tech-tags">
+                    <span class="tag">Enterprise Vision</span>
+                    <span class="tag">AI Systems</span>
+                    <span class="tag">Cloud Tech</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-robot"></i></div>
+                <h3>M.A AI Assistant</h3>
+                <p>Custom-built conversational AI assistant designed for intelligent workflow automation, productivity enhancement, and smart user interaction.</p>
+                <div class="tech-tags">
+                    <span class="tag">Generative AI</span>
+                    <span class="tag">Prompt Engineering</span>
+                    <span class="tag">LLM Integration</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                <h3>Google Cloud Gen AI Hackathon</h3>
+                <p>Completed intensive codelabs, technical assessments, and project submission for the Google Cloud Gen AI Academy APAC Edition.</p>
+                <div class="tech-tags">
+                    <span class="tag">Google Cloud</span>
+                    <span class="tag">Hack2skill</span>
+                    <span class="tag">Gen AI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills" style="background: var(--bg-secondary);">
+        <div class="section-header">
+            <div class="section-tag">// Technical Arsenal</div>
+            <h2 class="section-title">Skills & Certifications</h2>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-code"></i></div>
+                <h3>Web & Software Dev</h3>
+                <p>Building responsive, high-speed interfaces and working comfortably in Linux environments.</p>
+                <div class="tech-tags">
+                    <span class="tag">HTML5 / CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Linux Mint</span>
+                    <span class="tag">Git</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-brain"></i></div>
+                <h3>AI & Cloud Computing</h3>
+                <p>Certified in Generative AI fundamentals and cloud modules through Microsoft Learn and Google Cloud.</p>
+                <div class="tech-tags">
+                    <span class="tag">Microsoft Learn</span>
+                    <span class="tag">Google Skillshop</span>
+                    <span class="tag">Coursera Projects</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-film"></i></div>
+                <h3>Creative Media & Editing</h3>
+                <p>Professional video editing, digital content production, and AI-powered visual storytelling.</p>
+                <div class="tech-tags">
+                    <span class="tag">Video Editing</span>
+                    <span class="tag">Adobe Express</span>
+                    <span class="tag">AI Video Tools</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <div class="section-header">
+            <div class="section-tag">// Academic Background</div>
+            <h2 class="section-title">Education Journey</h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">2026 - Present</div>
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p style="color: var(--text-muted);">Sri Paramakalyani College (Affiliated to Manonmaniam Sundaranar University), Alwarkurichi</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Completed 2026</div>
+                <h3>Higher Secondary (12th Standard)</h3>
+                <p style="color: var(--text-muted);">Graduated with 407 Marks</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Completed 2024</div>
+                <h3>Secondary School (10th Standard)</h3>
+                <p style="color: var(--text-muted);">Graduated with 373 Marks</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="contact-box">
+            <div class="section-tag">// Let's Connect</div>
+            <h2>Ready to Build the Future Together?</h2>
+            <p>Open for tech collaborations, software internships, AI projects, and inquiries regarding M.A Infotech Core.</p>
+            <div class="email-pill" onclick="copyEmail()" title="Click to copy email">
+                <i class="fas fa-envelope"></i>
+                <span id="email-text">mr.mohaideencareer@gmail.com</span>
+                <i class="fas fa-copy" style="font-size: 0.85rem; opacity: 0.7;"></i>
+            </div>
+            <p id="copy-msg" style="color: var(--accent-cyan); font-size: 0.85rem; margin-top: 0.8rem; opacity: 0; transition: 0.3s;">
+                Email copied to clipboard!
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Mohaideen Althaf S | M.A Infotech Core. Crafted with precision.</p>
+    </footer>
+
+    <script>
+        // Typing Animation
+        const roles = [
+            "Founder of M.A Infotech Core",
+            "Generative AI Enthusiast",
+            "Web & Software Developer",
+            "BCA Student & Tech Innovator"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedEl = document.getElementById("typed-text");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typedEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 90;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // Copy Email Function
+        function copyEmail() {
+            const email = document.getElementById("email-text").textContent;
+            navigator.clipboard.writeText(email);
+            const msg = document.getElementById("copy-msg");
+            msg.style.opacity = "1";
+            setTimeout(() => { msg.style.opacity = "0"; }, 2500);
+        }
+    </script>
+</body>
+</html>
